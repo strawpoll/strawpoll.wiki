@@ -1,6 +1,6 @@
 # Straw Poll API (v2)
 
-The current version of the Straw Poll API is accessible via the `https://strawpoll.me/api/v2/` endpoint. All resources listed below will be available in this endpoint.
+The current version of the Straw Poll API is accessible via the `https://strawpoll.me/api/v2/` endpoint. All resources listed below will be available in this endpoint. All resources will return data in JSON.
 
 ## Polls resource
 
