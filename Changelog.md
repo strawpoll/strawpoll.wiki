@@ -3,6 +3,10 @@
 Any new user-facing features will be listed here.
 
 ### 2.1 (WIP)
+Please see [the blog post](http://dandirks.com/post/123329934131/the-next-version-of-straw-poll) for a more in-depth explanation of some of the new features.
+* Added the ability to have user accounts. ([#16](https://github.com/strawpoll/strawpoll/issues/16))
+* Added aliasing to polls URLs created while logged in as a user. ([#17](https://github.com/strawpoll/strawpoll/issues/17))
+* Added the first implementation of a user profile. ([#18](https://github.com/strawpoll/strawpoll/issues/18))
 * Added CAPTCHA setting to poll creation. This is optional, and choosing this option while creating a poll will require that all voters successfully pass a [CAPTCHA](https://en.wikipedia.org/wiki/CAPTCHA) challenge. ([#8](https://github.com/strawpoll/strawpoll/issues/8))
 * Added ability to encode current poll options into URL, so that the poll can be revisited later. This could, for example, allow users to save a "canned poll" with title and options already set up for easy of creation of duplicate polls. ([#13](https://github.com/strawpoll/strawpoll/issues/13))
 * Added link to report polls as breaking the ToS. ([#10](https://github.com/strawpoll/strawpoll/issues/10))
