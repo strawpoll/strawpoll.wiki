@@ -55,6 +55,8 @@ The structure of POST body must be as follows:
 * `multi` -- `true` if the poll can accept multiple votes from one user, `false` (or not present) otherwise.
 * `permissive` -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
 
+**NOTE**: You must specify a "Content-Type: application/json" header in your request.
+
 The structure of the response is as follows:
 * `id` -- The ID of the newly created poll.
 
