@@ -11,11 +11,13 @@ The polls resource is the primary interaction point for various tasks related to
 Polls can be retrieved from the API by specifying an ID to the polls resource.
 
 The structure of the return value of this call is as follows:
+* `id` -- The ID of the poll.
 * `title` -- The title is the title of the poll, as entered when the poll was created.
 * `options` -- An array of strings to represent the options for the poll, ordered when poll was created.
 * `votes` -- An array of integers that correspond to the same indexed option which specify the current votes for that option. Vote index `0` will always be the votes for option index `0`.
 * `multi` -- `true` if the poll can accept multiple votes from one user, `false` (or not present) otherwise.
 * `permissive` -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
+* `captcha` -- `true` if the poll requires users to pass a CAPTCHA to vote, `false` (or not present) otherwise.
 
 #### Examples
 Retrieve data for poll ID 1:
@@ -28,6 +30,7 @@ https://strawpoll.me/api/v2/polls/1
 ##### Response
 ```json
 {
+    "id": 1,
     "title": "What movie should we watch",
     "multi": false,
     "options": [
@@ -54,11 +57,18 @@ The structure of POST body must be as follows:
 * `options` (required, at least two options and at most 30 options) -- An array of strings to represent the options for the poll in the given order.
 * `multi` -- `true` if the poll can accept multiple votes from one user, `false` (or not present) otherwise.
 * `permissive` -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
+* `captcha` -- `true` if the poll requires users to pass a CAPTCHA to vote, `false` (or not present) otherwise.
 
 **NOTE**: You must specify a "Content-Type: application/json" header in your request.
 
 The structure of the response is as follows:
-* `id` -- The ID of the newly created poll.
+* `id` -- The ID of newly the poll.
+* `title` -- The title is the title of the poll, as entered when the poll was created.
+* `options` -- An array of strings to represent the options for the poll, ordered when poll was created.
+* `multi` -- `true` if the poll can accept multiple votes from one user, `false` (or not present) otherwise.
+* `permissive` -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
+* `captcha` -- `true` if the poll requires users to pass a CAPTCHA to vote, `false` (or not present) otherwise.
+
 
 #### Examples
 Create a new poll:
@@ -79,6 +89,14 @@ https://strawpoll.me/api/v2/polls
 ##### Response
 ```json
 {
-    "id": 123
+    "id": 5223194,
+    "title": "This is a test poll.",
+    "options": [
+        "Option #1",
+        "Option #2"
+    ],
+    "multi": true,
+    "permissive": false,
+    "captcha": false
 }
 ```
