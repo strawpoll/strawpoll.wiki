@@ -68,7 +68,7 @@ The structure of the response is as follows:
 * `title` -- The title is the title of the poll, as entered when the poll was created.
 * `options` -- An array of strings to represent the options for the poll, ordered when poll was created.
 * `multi` -- `true` if the poll can accept multiple votes from one user, `false` (or not present) otherwise.
-* `permissive` -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
+* `dupcheck` -- How to handle checking for duplicate votes. Acceptable values: `normal` (default), `permissive` and `disabled`.
 * `captcha` -- `true` if the poll requires users to pass a CAPTCHA to vote, `false` (or not present) otherwise.
 
 
