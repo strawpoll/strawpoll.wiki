@@ -98,7 +98,7 @@ https://strawpoll.me/api/v2/polls
         "Option #2"
     ],
     "multi": true,
-    "permissive": false,
+    "dupcheck": "normal",
     "captcha": false
 }
 ```
