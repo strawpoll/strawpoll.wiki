@@ -16,7 +16,8 @@ The structure of the return value of this call is as follows:
 * `options` -- An array of strings to represent the options for the poll, ordered when poll was created.
 * `votes` -- An array of integers that correspond to the same indexed option which specify the current votes for that option. Vote index `0` will always be the votes for option index `0`.
 * `multi` -- `true` if the poll can accept multiple votes from one user, `false` (or not present) otherwise.
-* `permissive` -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
+* `dupcheck` -- How to handle checking for duplicate votes. Acceptable values: `normal` (default), `permissive` and `disabled`.
+* `permissive` (**DEPRECATED**! Use "dupcheck" instead) -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
 * `captcha` -- `true` if the poll requires users to pass a CAPTCHA to vote, `false` (or not present) otherwise.
 
 #### Examples
@@ -56,7 +57,8 @@ The structure of POST body must be as follows:
 * `title` (required) -- The question that the poll is asking.
 * `options` (required, at least two options and at most 30 options) -- An array of strings to represent the options for the poll in the given order.
 * `multi` -- `true` if the poll can accept multiple votes from one user, `false` (or not present) otherwise.
-* `permissive` -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
+* `dupcheck` -- How to handle checking for duplicate votes. Acceptable values: `normal` (default), `permissive` and `disabled`.
+* `permissive` (**DEPRECATED**! Use "dupcheck" instead) -- `true` if the poll attempts to be more lenient in vote duplication checking, `false` (or not present) otherwise.
 * `captcha` -- `true` if the poll requires users to pass a CAPTCHA to vote, `false` (or not present) otherwise.
 
 **NOTE**: You must specify a "Content-Type: application/json" header in your request.
